@@ -33,10 +33,16 @@ Testes: `pnpm test`. O teste de ponta a ponta roda quando `E2E_DATABASE_URL` e `
 
 Serviços: Postgres 16, Redis 7 (com `maxmemory-policy noeviction`), e dois apps a partir deste repositório e do `Dockerfile`:
 
-- **api**: comando padrão da imagem (aplica migrações e sobe na porta 3000). Precisa de domínio público com HTTPS.
+- **api**: comando padrão da imagem (aplica migrações e sobe na porta 3000). Domínio `api.ekon.com.br`.
 - **worker**: comando `pnpm --filter @hub/worker start`. Sem domínio.
 
-As duas recebem as variáveis do `.env.example`.
+As duas recebem as variáveis do `.env.example`. O painel (próxima etapa) fica em `app.ekon.com.br`.
+
+### Cloudflare (`ekon.com.br`)
+
+- `app` e `api` como registros apontando para o servidor do Easypanel, com proxy ligado e SSL "Full (strict)".
+- Regra de cache "Bypass" para `api.ekon.com.br/*`.
+- Os POSTs do ML e do Woo em `/webhooks/*` não podem cair em desafio: crie uma regra WAF de "Skip" (Bot Fight Mode, Super Bot Fight Mode e rate limiting) para o caminho `/webhooks/`.
 
 ## Conectar as contas
 

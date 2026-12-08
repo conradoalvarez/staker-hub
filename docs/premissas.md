@@ -16,3 +16,4 @@ Se alguma estiver errada, é só avisar e ajustamos.
 | P9 | Do comprador guardamos só o nome. CPF/CNPJ e endereço (dados de faturamento do ML) ficam para quando a NF for integrada. | LGPD | — |
 | P10 | Até o painel existir, as rotas `/admin` usam um token fixo (`ADMIN_TOKEN`). | API | — |
 | P11 | O formato da resposta de `GET /missed_feeds` foi assumido como `{ messages: [...] }`; conferir com uma chamada real. | `ml-missed-feeds` | Primeira execução em produção |
+| P12 | O painel fica em `app.ekon.com.br` e a API (webhooks e OAuth) em `api.ekon.com.br`, separados para o painel poder ter login e cache próprios sem afetar os webhooks. | Deploy e app do ML | Confirmar o subdomínio da API |
