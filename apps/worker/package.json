@@ -1,0 +1,20 @@
+{
+  "name": "@hub/worker",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/main.ts",
+    "start": "tsx src/main.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@hub/core": "workspace:*",
+    "@hub/jobs": "workspace:*",
+    "@hub/services": "workspace:*",
+    "@hub/connector-woocommerce": "workspace:*",
+    "@hub/connector-mercadolivre": "workspace:*",
+    "drizzle-orm": "^0.38.0",
+    "bullmq": "^5.34.0"
+  }
+}
