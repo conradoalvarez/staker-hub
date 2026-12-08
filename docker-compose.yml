@@ -1,0 +1,32 @@
+# Desenvolvimento local e referência para os serviços do Easypanel (projeto stakerhub).
+services:
+  postgres:
+    image: postgres:16
+    environment: { POSTGRES_USER: hub, POSTGRES_PASSWORD: hub, POSTGRES_DB: hub }
+    ports: ["5432:5432"]
+    volumes: [pgdata:/var/lib/postgresql/data]
+  redis:
+    image: redis:7
+    # BullMQ exige que o Redis não descarte chaves de fila.
+    command: ["redis-server", "--appendonly", "yes", "--maxmemory-policy", "noeviction"]
+    ports: ["6379:6379"]
+    volumes: [redisdata:/data]
+  api:
+    build: .
+    env_file: .env
+    environment:
+      DATABASE_URL: postgres://hub:hub@postgres:5432/hub
+      REDIS_URL: redis://redis:6379
+    ports: ["3000:3000"]
+    depends_on: [postgres, redis]
+  worker:
+    build: .
+    command: ["pnpm", "--filter", "@hub/worker", "start"]
+    env_file: .env
+    environment:
+      DATABASE_URL: postgres://hub:hub@postgres:5432/hub
+      REDIS_URL: redis://redis:6379
+    depends_on: [postgres, redis, api]
+volumes:
+  pgdata:
+  redisdata:
